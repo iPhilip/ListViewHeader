@@ -1,7 +1,7 @@
 ; Example demonstrating the GetInfo method to display the location of the cursor relative to the ListView header.
 
 #Requires AutoHotkey v2.0
-#Include <ListViewHeader Class>
+#Include ..\Lib\ListViewHeader Class.ahk
 
 MyGui := Gui()
 LV := MyGui.Add('ListView', 'r10', ['Column 1', 'Hidden Column', 'Column 3', 'Column 4'])

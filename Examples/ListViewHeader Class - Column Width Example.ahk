@@ -1,7 +1,7 @@
 ; Example demonstrating the OnNotify method to display the width of a ListView column after dragging it.
 
 #Requires AutoHotkey v2.0
-#Include <ListViewHeader Class>
+#Include ..\Lib\ListViewHeader Class.ahk
 
 MyGui := Gui()
 LV := MyGui.Add('ListView', 'r10', ['Column 1', 'Column 2', 'Column 3'])

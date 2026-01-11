@@ -1,7 +1,7 @@
 ; Example demonstrating the OnNotify method to freeze a ListView column.
 
 #Requires AutoHotkey v2.0
-#Include <ListViewHeader Class>
+#Include ..\Lib\ListViewHeader Class.ahk
 
 FrozenColumn := 2
 
