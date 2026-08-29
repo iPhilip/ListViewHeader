@@ -15,7 +15,7 @@ MyGui.Show()
 OnMouseMove(wParam, lParam, msg, hwnd) {
    X := lParam & 0xFFFF
    Y := lParam >> 16
-   if hwnd = MyGui.Hwnd || hwnd = LV.Hwnd {
+   if hwnd != Header.hwnd {
       NumPut 'Int', X, 'Int', Y, POINT := Buffer(8), 0
       if !DllCall('User32.dll\ClientToScreen', 'Ptr', hwnd, 'Ptr', POINT, 'Int')
          throw OSError('ClientToScreen failed.', -1)

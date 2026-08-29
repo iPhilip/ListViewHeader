@@ -115,7 +115,7 @@ class ListViewHeader
             ObjPtrAddRef(this)
          }
       } else {
-         BoundFunc := ObjBindMethod(this, 'ClassCallback', NotifyCode, Callback)
+         BoundFunc := ObjBindMethod(this, 'Callback', NotifyCode, Callback)
          if not this.NotifyMap.Has(NotifyCode)
             this.NotifyMap[NotifyCode] := Map()
          this.NotifyMap[NotifyCode][Callback] := BoundFunc
@@ -128,11 +128,11 @@ class ListViewHeader
    ; Helper Methods
    ; --------------
    
-   ClassCallback(NotifyCode, Callback, wParam, lParam, *) {
+   Callback(NotifyCode, Callback, wParam, lParam, *) {
       Critical
       hwndFrom := NumGet(lParam, 0, 'Ptr')
       if hwndFrom = this.hwnd {
-         Code := NumGet(lParam + 2 * A_PtrSize, 'Int')
+         Code := NumGet(lParam, 2 * A_PtrSize, 'Int')
          if Code = NotifyCode
             return Callback.Call(this, lParam)
       }
