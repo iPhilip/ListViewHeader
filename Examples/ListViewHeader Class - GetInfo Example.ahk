@@ -18,9 +18,9 @@ OnMouseMove(wParam, lParam, msg, hwnd) {
    if hwnd != Header.hwnd {
       NumPut 'Int', X, 'Int', Y, POINT := Buffer(8), 0
       if !DllCall('User32.dll\ClientToScreen', 'Ptr', hwnd, 'Ptr', POINT, 'Int')
-         throw OSError('ClientToScreen failed.', -1)
+         throw Error('ClientToScreen failed.', -1)
       if !DllCall('User32.dll\ScreenToClient', 'Ptr', Header.hwnd, 'Ptr', POINT, 'Int')
-         throw OSError('ScreenToClient failed.', -1)
+         throw Error('ScreenToClient failed.', -1)
       X := NumGet(POINT, 0, 'Int'), Y := NumGet(POINT, 4, 'Int')
    }
    Info := Header.GetInfo(X, Y)
